@@ -1,0 +1,155 @@
+[
+ {
+  "id": "example1",
+  "name": "Example: Grippy sedan",
+  "model": "sultan",
+  "handlingName": "SULTAN",
+  "updated": 0,
+  "values": {
+   "fTractionCurveMax": 2.4,
+   "fTractionCurveMin": 2.2,
+   "fBrakeForce": 1.1,
+   "fSuspensionForce": 2.2,
+   "fAntiRollBarForce": 0.6
+  }
+ },
+ {
+  "id": "example2",
+  "name": "Example: Drift setup",
+  "model": "sultan",
+  "handlingName": "SULTAN",
+  "updated": 0,
+  "values": {
+   "fDriveBiasFront": 0,
+   "fTractionCurveMax": 1.7,
+   "fTractionCurveMin": 1.4,
+   "fLowSpeedTractionLossMult": 1.8,
+   "fSteeringLock": 52,
+   "fInitialDriveForce": 0.36,
+   "vecCentreOfMassOffset": {
+    "x": 0,
+    "y": 0.05,
+    "z": -0.1
+   }
+  }
+ },
+ {
+  "id": "preset1",
+  "name": "Preset: Street sedan",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.28,
+   "fTractionCurveMax": 2.3,
+   "fTractionCurveMin": 2.1,
+   "fBrakeForce": 0.9,
+   "fHandBrakeForce": 0.7,
+   "fSuspensionForce": 2.2,
+   "fAntiRollBarForce": 0.8,
+   "fLowSpeedTractionLossMult": 1.0
+  }
+ },
+ {
+  "id": "preset2",
+  "name": "Preset: Sports grip",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.34,
+   "fTractionCurveMax": 2.6,
+   "fTractionCurveMin": 2.4,
+   "fBrakeForce": 1.1,
+   "fHandBrakeForce": 0.7,
+   "fSuspensionForce": 2.8,
+   "fAntiRollBarForce": 1.0,
+   "fLowSpeedTractionLossMult": 0.8
+  }
+ },
+ {
+  "id": "preset3",
+  "name": "Preset: Supercar",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.38,
+   "fTractionCurveMax": 2.75,
+   "fTractionCurveMin": 2.55,
+   "fBrakeForce": 1.2,
+   "fHandBrakeForce": 0.7,
+   "fSuspensionForce": 3.2,
+   "fAntiRollBarForce": 1.1,
+   "fLowSpeedTractionLossMult": 0.8
+  }
+ },
+ {
+  "id": "preset4",
+  "name": "Preset: Muscle",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.35,
+   "fTractionCurveMax": 2.2,
+   "fTractionCurveMin": 1.9,
+   "fBrakeForce": 0.8,
+   "fHandBrakeForce": 0.7,
+   "fSuspensionForce": 2.0,
+   "fAntiRollBarForce": 0.6,
+   "fLowSpeedTractionLossMult": 1.5
+  }
+ },
+ {
+  "id": "preset5",
+  "name": "Preset: Drift",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.36,
+   "fTractionCurveMax": 1.7,
+   "fTractionCurveMin": 1.4,
+   "fBrakeForce": 1.0,
+   "fHandBrakeForce": 1.2,
+   "fSuspensionForce": 2.4,
+   "fAntiRollBarForce": 0.9,
+   "fLowSpeedTractionLossMult": 1.8
+  }
+ },
+ {
+  "id": "preset6",
+  "name": "Preset: Off-road",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.3,
+   "fTractionCurveMax": 2.2,
+   "fTractionCurveMin": 2.0,
+   "fBrakeForce": 0.9,
+   "fHandBrakeForce": 0.7,
+   "fSuspensionForce": 1.8,
+   "fAntiRollBarForce": 0.3,
+   "fLowSpeedTractionLossMult": 0.6
+  }
+ },
+ {
+  "id": "preset7",
+  "name": "Preset: Heavy truck",
+  "model": "generic",
+  "handlingName": "GENERIC",
+  "updated": 0,
+  "values": {
+   "fInitialDriveForce": 0.2,
+   "fTractionCurveMax": 1.8,
+   "fTractionCurveMin": 1.6,
+   "fBrakeForce": 0.7,
+   "fHandBrakeForce": 0.5,
+   "fSuspensionForce": 2.0,
+   "fAntiRollBarForce": 1.0,
+   "fLowSpeedTractionLossMult": 0.8
+  }
+ }
+]
