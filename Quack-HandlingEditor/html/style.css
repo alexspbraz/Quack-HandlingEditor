@@ -1,0 +1,76 @@
+:root{--bg:#101317;--panel:#171b21;--raise:#20262e;--line:#2c343e;--tx:#e4e9f0;--mut:#98a3b1;--acc:#ff7ac8;--pink:#ff7ac8;--tint:#ff7ac814;--ink:#2b0a1c;--warn:#e8b23a;--bad:#ff6b6b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:transparent;color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+::selection{background:var(--acc);color:var(--ink)}
+/* docked right so the car stays in view */
+#app{color-scheme:dark;position:fixed;top:2vh;bottom:2vh;right:1vw;width:470px;max-width:98vw;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px #0009;overflow:hidden}
+button{background:var(--raise);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
+.duck{width:26px;height:26px;flex:none}.duck .body{fill:var(--pink)}.duck .beak{fill:#ffc4e6}.duck .eye{fill:var(--ink)}
+input,select,textarea{background:#0a0c0f;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;min-width:0;caret-color:var(--acc)}
+input[type=checkbox],input[type=range]{accent-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+#app.left{right:auto;left:1vw}
+header{padding:12px 14px 0;background:var(--panel);border-bottom:2px solid var(--pink)}
+.top{display:flex;gap:8px;align-items:center}
+.vname{flex:1;min-width:0;font-size:19px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--mut);font-size:12px}.vmeta b{color:var(--tx);font-weight:600}
+#hname{width:120px;padding:2px 6px;text-transform:uppercase}
+#perm{margin-left:auto}
+nav{display:flex;margin-top:8px}
+nav button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mut)}
+nav button.on{border-color:var(--acc);color:var(--tx);font-weight:600}
+
+main{flex:1;min-height:0;display:flex}
+.pane{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:10px 12px}
+#q{width:100%}
+#cats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+#cats li button{padding:2px 9px;font-size:12px;border-radius:20px;color:var(--mut)}
+#cats li.on button{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+#cats li.on i{color:var(--ink)}
+#cats i{font-style:normal;margin-left:5px;color:var(--acc);font-weight:700}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools{font-size:12px;color:var(--mut)}.tools label{display:flex;gap:5px;align-items:center}
+.tools button{margin-left:auto;padding:3px 9px}#chg{color:var(--acc)}
+#rows,#plist,#ctable{flex:1;overflow:auto;min-height:0}
+
+.row{padding:9px 6px 9px 8px;border-bottom:1px solid var(--line)}
+.row.changed{background:var(--tint);border-radius:6px}
+.hd{display:flex;gap:8px;align-items:baseline}.hd b{font-weight:600;white-space:nowrap}
+.key{color:var(--mut);font:11px Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.tag{font-size:11px;color:var(--warn);white-space:nowrap}
+.desc{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row:hover .desc,.row:focus-within .desc{white-space:normal}
+.ax{display:flex;gap:6px;align-items:center;margin-top:5px}.ax>span{width:10px;color:var(--mut)}
+input[type=range]{flex:1;min-width:40px;padding:0;border:0;background:none}
+.ax button{width:28px;height:28px;padding:0;font-size:16px;line-height:1}
+.ax input[type=number]{width:78px;text-align:center;font-variant-numeric:tabular-nums;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{display:none}
+.vals{display:none;gap:8px;align-items:center;margin-top:5px;font-size:12px;color:var(--mut)}
+.row.changed .vals{display:flex}.vals button{margin-left:auto;padding:1px 9px;font-size:12px}
+.st{font-size:12px;color:var(--bad);margin-top:3px}.st:empty{display:none}
+
+#pname{flex:1}
+.prof{padding:8px 4px;border-bottom:1px solid var(--line)}
+.line{display:flex;gap:8px;align-items:center}.line .name{flex:1;min-width:0;overflow-wrap:anywhere}.name small{display:block;color:var(--mut);font-size:11px}
+.prof details{margin-top:2px;font-size:12px;color:var(--mut)}.prof summary{cursor:pointer;width:max-content}
+.prof .bar{margin-top:6px;gap:6px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{color:var(--mut);font-weight:500;position:sticky;top:0;background:var(--bg)}td.d{color:var(--acc)}
+.bar select{flex:1;width:0}
+.col{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0}.col h3{margin:0;font-size:13px}
+textarea{flex:1;min-height:60px;font:12px Consolas,monospace;resize:none;white-space:pre}
+#xfile{flex:1}
+
+/* test drive: the panel shrinks to a reminder and has no mouse or keyboard */
+#app.driving{bottom:auto}
+#app.driving main,#app.driving nav,#app.driving .vmeta,#app.driving .top button{display:none}
+#app.driving header{padding:10px 14px;border:0}
+#drivehint{display:none;font-size:12px;color:var(--mut)}#app.driving #drivehint{display:block}
+
+#toast{position:absolute;bottom:14px;left:12px;right:12px;background:var(--raise);border:1px solid var(--acc);padding:8px 12px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}#toast.err{border-color:var(--bad)}
