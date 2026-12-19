@@ -133,16 +133,17 @@ local handlers = {
         local p, err = ValidateProfile(d, existing)
         if not p then return false, err end
         if p.src and srcTotal(p.id) + #p.src > Config.MaxXmlStorageMB * 1000000 then return false, 'profile storage full: delete some profiles' end
-        if existing then remember(existing) end
         profiles[p.id] = p
-        if not persist() then return false, 'write failed' end
+        if not persist() then profiles[p.id] = existing; return false, 'write failed' end
+        if existing then remember(existing) end
         return true, p
     end,
     delete = function(src, d)
         if type(d) ~= 'table' or type(d.id) ~= 'string' or not profiles[d.id] then return false, 'unknown profile' end
-        remember(profiles[d.id])
+        local gone = profiles[d.id]
         profiles[d.id] = nil
-        if not persist() then return false, 'write failed' end
+        if not persist() then profiles[d.id] = gone; return false, 'write failed' end
+        remember(gone)
         return true
     end,
     undo = function()
@@ -150,9 +151,10 @@ local handlers = {
         if not p then return false, 'nothing to undo' end
         if not profiles[p.id] and count() >= Config.MaxProfiles then return false, 'profile limit reached' end
         if p.src and srcTotal(p.id) + #p.src > Config.MaxXmlStorageMB * 1000000 then return false, 'profile storage full: delete some profiles' end
-        history[#history] = nil
+        local now = profiles[p.id]
         profiles[p.id] = p
-        if not persist() then return false, 'write failed' end
+        if not persist() then profiles[p.id] = now; return false, 'write failed' end
+        history[#history] = nil
         return true, p.name
     end,
     export = function(src, d) -- writes <Config.ExportFolder>/<name>.meta inside the resource folder
