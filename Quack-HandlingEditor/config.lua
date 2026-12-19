@@ -66,21 +66,32 @@ Config = {
     Notifications = 'default',    -- 'default' (chat), 'framework' (ESX / QBCore / Qbox), 'ox' (ox_lib)
     -- [default: not set] Set only for your own notification system.
     -- Notify = function(text) exports.myNotify:send(text) end,  -- your own system; replaces the above
-    -- [default: English texts] Optional. Translate here.
-    Messages = {
-        noPermission = 'You do not have permission.',
-        noDriver = 'Sit in the driver seat of a vehicle first.',
-        noVehicle = 'Sit in a vehicle first.',            -- used when DriverOnly = false
-        blocked = 'This vehicle cannot be edited.',
-    },
+    -- the name of a file in the locales folder, without .lua ('pt-pt' is included). locales/en.lua lists
+    -- every text: copy it to add a language
+    -- [default: 'en'] Set to change language.
+    Locale = 'en',
+    -- single texts worded your way, on top of the language file: { ['Saved'] = 'Stored' }. The keys
+    -- noPermission, noDriver, noVehicle and blocked set the four in-game messages
+    -- [default: empty] Leave empty unless one text needs a different wording.
+    Messages = {},
+
+    -- updates ---------------------------------------------------------------
+    -- at start and then once a day the server asks GitHub for the latest release and shows a badge when it
+    -- is newer. Nothing about your server or players is sent
+    -- [default: on] Keep. enabled = false turns it off; change repo for your own fork.
+    UpdateCheck = { enabled = true, repo = 'alexspbraz/Quack-HandlingEditor' },
 
     -- menu ------------------------------------------------------------------
+    -- [default: true] Keep. The menu reopens on the same tab with the same filters.
+    RememberMenu = true,
+    -- [default: 5] Keep. Overwrites, renames and deletes that Undo can take back. 0 = off.
+    UndoSteps = 5,
     -- [default: 1.0] Optional. 0.9 to 1.2 suits most screens.
     UiScale = 1.0,                -- 0.9 smaller, 1.2 bigger
     -- [default: 'right'] Optional.
     UiSide = 'right',             -- 'right' or 'left'
     -- [default: '#ff7ac8'] Optional.
-    UiAccent = '#ff7ac8',         -- accent colour, #rrggbb
+    UiAccent = '#ff7ac8',         -- accent colour, #rrggbb. Each player can pick another in the menu
     -- [default: '#2b0a1c'] Change together with UiAccent so text stays readable.
     UiAccentText = '#2b0a1c',     -- text on top of the accent colour
 }

@@ -8,7 +8,7 @@ html,body{margin:0;height:100%;background:transparent;color:var(--tx);font:14px/
 button{background:var(--raise);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;white-space:nowrap}
 button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.4;cursor:not-allowed}
 button.primary{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
-.duck{width:26px;height:26px;flex:none}.duck .body{fill:var(--pink)}.duck .beak{fill:#ffc4e6}.duck .eye{fill:var(--ink)}
+.duck{width:26px;height:26px;flex:none}.duck .body{fill:var(--pink)}.duck .beak{fill:var(--pink);filter:brightness(1.4)}.duck .eye{fill:var(--ink)}
 input,select,textarea{background:#0a0c0f;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;min-width:0;caret-color:var(--acc)}
 input[type=checkbox],input[type=range]{accent-color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
@@ -17,7 +17,7 @@ input[type=checkbox],input[type=range]{accent-color:var(--acc)}
 #app.left{right:auto;left:1vw}
 header{padding:12px 14px 0;background:var(--panel);border-bottom:2px solid var(--pink)}
 .top{display:flex;gap:8px;align-items:center}
-.vname{flex:1;min-width:0;font-size:19px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vname{margin-top:6px;font-size:19px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .vmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--mut);font-size:12px}.vmeta b{color:var(--tx);font-weight:600}
 #hname{width:120px;padding:2px 6px;text-transform:uppercase}
 #perm{margin-left:auto}
@@ -54,7 +54,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 .row.changed .vals{display:flex}.vals button{margin-left:auto;padding:1px 9px;font-size:12px}
 .st{font-size:12px;color:var(--bad);margin-top:3px}.st:empty{display:none}
 
-#pname{flex:1}
+#pname{flex:1;min-width:150px}
 .prof{padding:8px 4px;border-bottom:1px solid var(--line)}
 .line{display:flex;gap:8px;align-items:center}.line .name{flex:1;min-width:0;overflow-wrap:anywhere}.name small{display:block;color:var(--mut);font-size:11px}
 .prof details{margin-top:2px;font-size:12px;color:var(--mut)}.prof summary{cursor:pointer;width:max-content}
@@ -68,9 +68,18 @@ textarea{flex:1;min-height:60px;font:12px Consolas,monospace;resize:none;white-s
 
 /* test drive: the panel shrinks to a reminder and has no mouse or keyboard */
 #app.driving{bottom:auto}
-#app.driving main,#app.driving nav,#app.driving .vmeta,#app.driving .top button{display:none}
+#app.driving main,#app.driving nav,#app.driving .vmeta,#app.driving #colours,#app.driving .top button{display:none}
 #app.driving header{padding:10px 14px;border:0}
 #drivehint{display:none;font-size:12px;color:var(--mut)}#app.driving #drivehint{display:block}
 
+h1{margin:0;font-size:16px;font-weight:600;white-space:nowrap}
+.spacer{flex:1}
+#ver{color:var(--mut);font-size:12px}
+#updateBadge{padding:1px 8px;background:var(--acc);border-color:var(--acc);color:var(--ink);font-size:12px;font-weight:600}
+#colour{padding:7px}#colour i{display:block;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+#colours{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#swatches{display:flex;gap:5px}#swatches button{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid transparent}
+#swatches button.on{border-color:var(--tx)}
+#hex{width:90px;padding:2px 6px}
 #toast{position:absolute;bottom:14px;left:12px;right:12px;background:var(--raise);border:1px solid var(--acc);padding:8px 12px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}#toast.err{border-color:var(--bad)}

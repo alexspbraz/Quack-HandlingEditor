@@ -107,14 +107,14 @@ end
 RegisterNetEvent('he:authResult', function(p)
     perms = p
     if not p.use then
-        return say(Config.Messages.noPermission)
+        return say(Message('noPermission'))
     end
     local ped = PlayerPedId()
     local v = GetVehiclePedIsIn(ped, false)
     if v == 0 or (Config.DriverOnly and GetPedInVehicleSeat(v, -1) ~= ped) then
-        return say(Config.DriverOnly and Config.Messages.noDriver or Config.Messages.noVehicle)
+        return say(Message(Config.DriverOnly and 'noDriver' or 'noVehicle'))
     end
-    if blocked(v) then return say(Config.Messages.blocked) end
+    if blocked(v) then return say(Message('blocked')) end
     veh = v
     -- entity handles get reused, so recapture when a different model holds this one
     local hash = GetEntityModel(v)
@@ -126,6 +126,8 @@ RegisterNetEvent('he:authResult', function(p)
         type = 'open', key = Config.Key, registry = { categories = Registry.categories, fields = Registry.fields }, perms = p, vehicle = vehicleInfo(v),
         original = originals[v], current = readAll(v),
         ui = { scale = Config.UiScale, side = Config.UiSide, accent = Config.UiAccent, accentText = Config.UiAccentText },
+        version = GetResourceMetadata(GetCurrentResourceName(), 'version', 0), update = p.update,
+        messages = Texts, remember = Config.RememberMenu ~= false,
     })
 end)
 
@@ -137,7 +139,9 @@ local function toggle()
     elseif open then close() else TriggerServerEvent('he:auth') end
 end
 RegisterCommand(Config.Command, toggle, false)
-RegisterKeyMapping(Config.Command, 'Toggle handling editor', 'keyboard', Config.Key)
+RegisterKeyMapping(Config.Command, Text('Toggle handling editor'), 'keyboard', Config.Key)
+
+RegisterNetEvent('he:update', function(update) SendNUIMessage({ type = 'update', update = update }) end)
 
 -- Diagnostic: print what the game actually holds, to compare with the car's handling.meta.
 if Config.DumpCommand then

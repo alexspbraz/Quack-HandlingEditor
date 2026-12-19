@@ -1,0 +1,24 @@
+# Changelog
+
+## Unreleased
+
+### New features
+
+- The menu shows **Quack Handling** and the installed version at the top.
+- **Update check.** At start and then once a day the server (never a player's client) asks GitHub for the latest release. When a newer one exists, the console prints a line and an **Update** badge replaces the version. Nothing about your server or players is sent. `UpdateCheck = { enabled = false }` turns it off.
+- **Accent colour**: each player picks their own from the button in the header (swatches or `#rrggbb`). **Reset** goes back to `UiAccent`.
+- **Languages**: `Locale = 'pt-pt'` for European Portuguese; `locales/en.lua` lists every text.
+- **Undo** on the Profiles tab takes back the last overwrite, rename or delete (up to `UndoSteps`, default 5, until the resource restarts).
+- The menu reopens on the same tab, category and filters (`RememberMenu`).
+
+### Bug fixes
+
+- A `profiles.json` that could not be read was written over by the next save. A copy is now kept in `profiles.json.bak` first.
+
+### Upgrading from 1.0.0
+
+Copy `locales/` and `server/update.lua` too. An older `config.lua` keeps working; your own wording in `Messages` still wins over the language file.
+
+## 1.0.0 (2026-12-06)
+
+First release.

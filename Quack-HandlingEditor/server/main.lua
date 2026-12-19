@@ -7,6 +7,9 @@ local function load()
     local ok, data = pcall(json.decode, raw or '[]')
     if ok and type(data) == 'table' then
         for _, p in ipairs(data) do profiles[p.id] = p end
+    elseif raw and raw ~= '' then -- keep the broken file: the next save would write over it
+        SaveResourceFile(RES, FILE .. '.bak', raw, -1)
+        print(('^1[%s] %s could not be read. A copy is in %s.bak^7'):format(RES, FILE, FILE))
     end
 end
 local function persist()
@@ -40,6 +43,19 @@ local function srcTotal(skip)
     for id, p in pairs(profiles) do
         if id ~= skip then n = n + #(p.src or '') end
     end
+    return n
+end
+
+-- the profiles as they were before each overwrite, rename or delete, newest last (memory only)
+local history = {}
+local function remember(before)
+    history[#history + 1] = before
+    while #history > Config.UndoSteps do table.remove(history, 1) end
+end
+
+local function count()
+    local n = 0
+    for _ in pairs(profiles) do n = n + 1 end
     return n
 end
 
@@ -78,9 +94,9 @@ function ValidateProfile(p, existing)
     local values = {}
     for k, v in pairs(p.values) do
         local f = Registry.byKey[k]
-        if not f then return nil, 'unknown field ' .. tostring(k) end
+        if not f then return nil, Text('unknown field %s', tostring(k)) end
         local nv, err = Registry.validate(f, v)
-        if nv == nil then return nil, k .. ': ' .. err end
+        if nv == nil then return nil, Text('%s: %s', k, Text(err)) end
         values[k] = nv
     end
     local src
@@ -105,33 +121,43 @@ local handlers = {
             existing = profiles[d.id]
             if type(d.id) ~= 'string' or not existing then return false, 'unknown profile' end
         end
-        local n = 0
-        for _ in pairs(profiles) do n = n + 1 end
-        if not existing and n >= Config.MaxProfiles then return false, 'profile limit reached' end
+        if not existing and count() >= Config.MaxProfiles then return false, 'profile limit reached' end
         local p, err = ValidateProfile(d, existing)
         if not p then return false, err end
         if p.src and srcTotal(p.id) + #p.src > Config.MaxXmlStorageMB * 1000000 then return false, 'profile storage full: delete some profiles' end
+        if existing then remember(existing) end
         profiles[p.id] = p
         persist()
         return true, p
     end,
     delete = function(src, d)
         if type(d) ~= 'table' or type(d.id) ~= 'string' or not profiles[d.id] then return false, 'unknown profile' end
+        remember(profiles[d.id])
         profiles[d.id] = nil
         persist()
         return true
+    end,
+    undo = function()
+        local p = history[#history]
+        if not p then return false, 'nothing to undo' end
+        if not profiles[p.id] and count() >= Config.MaxProfiles then return false, 'profile limit reached' end
+        if p.src and srcTotal(p.id) + #p.src > Config.MaxXmlStorageMB * 1000000 then return false, 'profile storage full: delete some profiles' end
+        history[#history] = nil
+        profiles[p.id] = p
+        persist()
+        return true, p.name
     end,
     export = function(src, d) -- writes <Config.ExportFolder>/<name>.meta inside the resource folder
         if type(d) ~= 'table' or type(d.xml) ~= 'string' or #d.xml > 2000000 then return false, 'bad payload' end
         local name = cleanStr(d.name, 48, '^[%w_%-]+$')
         if not name then return false, 'invalid file name (letters, digits, _ -)' end
         local path = ('%s/%s.meta'):format(Config.ExportFolder, name)
-        if not roomForExport(path) then return false, 'export limit reached: reuse a name or delete files in ' .. Config.ExportFolder end
+        if not roomForExport(path) then return false, Text('export limit reached: reuse a name or delete files in %s', Config.ExportFolder) end
         if not SaveResourceFile(RES, path, d.xml, -1) then return false, 'write failed' end
         return true, path
     end,
 }
-local needs = { list = 'use', save = 'manage', delete = 'manage', export = 'manage' }
+local needs = { list = 'use', save = 'manage', delete = 'manage', export = 'manage', undo = 'manage' }
 
 -- Config.RateLimit, per player
 local buckets = {}
@@ -153,7 +179,7 @@ local cost = { list = 5, export = 5 } -- the heavy ones
 RegisterNetEvent('he:auth', function()
     local src = source
     if not allow(src, 1) then return end
-    TriggerClientEvent('he:authResult', src, { use = can(src, 'use'), manage = can(src, 'manage') })
+    TriggerClientEvent('he:authResult', src, { use = can(src, 'use'), manage = can(src, 'manage'), update = Updates and Updates.latest or nil })
 end)
 
 RegisterNetEvent('he:rpc', function(id, name, data)

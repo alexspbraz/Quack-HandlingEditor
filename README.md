@@ -13,7 +13,7 @@ Tune a car while you sit in it: change a handling value, feel the difference, sa
 
 *Interface previews with sample data. Tune your ride until it really flies.*
 
-Version 1.0.0. This is the first release and it has had little testing in game, so try it on a test server first.
+It has had little testing in game, so try it on a test server first. Changes are in the [changelog](CHANGELOG.md).
 
 ## Install
 
@@ -58,7 +58,7 @@ BypassPermission = true,
 
 ## Update
 
-1. Copy the new `fxmanifest.lua`, `client/`, `server/`, `shared/` and `html/` over the folder on your server, all together.
+1. Copy the new `fxmanifest.lua`, `client/`, `server/`, `shared/`, `html/` and `locales/` over the folder on your server, all together.
 2. Leave the server's `profiles.json` alone: it holds your saved setups. Copy `config.lua` only if you have not changed yours.
 3. Run `refresh`, then `restart Quack-HandlingEditor`. The server console prints the version.
 
@@ -108,10 +108,14 @@ Each default is also the recommended value unless the "Change it?" column says o
 |---|---|---|---|
 | `Notifications` | `'default'` | Optional. Match what your server uses | chat, `'framework'` or `'ox'` |
 | `Notify` | not set | Set only for your own notification system | function that shows a message |
-| `Messages` | English texts | Optional. Translate here | the messages players see |
+| `Locale` | `'en'` | Set to change language | a file in `locales`; `'pt-pt'` is included |
+| `Messages` | empty | Only to reword single texts | English text = your text; wins over the language file |
 | `UiScale` | `1.0` | Optional. 0.9 to 1.2 suits most screens | menu size |
 | `UiSide` | `'right'` | Optional | `'right'` or `'left'` |
-| `UiAccent` | `'#ff7ac8'` | Optional | accent colour |
+| `UiAccent` | `'#ff7ac8'` | Optional | accent colour; each player can pick another in the menu |
+| `RememberMenu` | `true` | Keep | reopen on the same tab, category and filters |
+| `UndoSteps` | `5` | Keep. `0` turns Undo off | overwrites, renames and deletes Undo can take back |
+| `UpdateCheck` | `{ enabled = true, repo = 'alexspbraz/Quack-HandlingEditor' }` | Keep | asks GitHub once a day for a newer release and shows a badge; sends nothing about your server |
 | `UiAccentText` | `'#2b0a1c'` | Change together with `UiAccent` so text stays readable | text colour on the accent |
 
 ## Using it
@@ -122,6 +126,8 @@ No need to wing it, each tab does one job.
 - The original values are the ones read from the car the first time you opened the editor on it. **Restore original** and each row's **Reset** put them back. With `RevertOnLeave`, closing the editor or leaving the car restores it.
 - **Profiles**: save as new or load. Under **More** you can overwrite, rename (type the new name in the box), duplicate or delete (click twice). Profiles are stored in `profiles.json` with the model and handling name. The file ships with two examples for the Sultan and seven presets for any car.
 - **Compare**: put the original, the current values or any profile side by side with another.
+- **Colour**: the round button in the header sets your own accent colour.
+- **Undo** (Profiles tab) takes back the last overwrite, rename or delete.
 - **XML**: paste or choose a `handling.meta` to import every `CHandlingData` item as a profile, or export the current settings or the ticked profiles. Copy the result, or save it to `exports/<name>.meta` on the server.
 
 ## Limitations
