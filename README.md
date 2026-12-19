@@ -15,6 +15,16 @@ Tune a car while you sit in it: change a handling value, feel the difference, sa
 
 It has had little testing in game, so try it on a test server first. Changes are in the [changelog](CHANGELOG.md).
 
+## Features
+
+- Edit handling values on the car you are in and feel the change at once; restore the original at any time
+- Saved profiles, presets for any car, and a side by side comparison
+- Import and export `handling.meta`
+- Undo for overwrite, rename and delete
+- English and European Portuguese included; a language is one file
+- Each player picks their own accent colour
+- Access by ACE permission or framework job or group; no dependencies
+
 ## Install
 
 1. Download the zip from the [latest release](https://github.com/alexspbraz/Quack-HandlingEditor/releases/latest) and copy the `Quack-HandlingEditor` folder in it into your server's `resources`.
@@ -61,6 +71,8 @@ BypassPermission = true,
 1. Copy the new `fxmanifest.lua`, `client/`, `server/`, `shared/`, `html/` and `locales/` over the folder on your server, all together.
 2. Leave the server's `profiles.json` alone: it holds your saved setups. Copy `config.lua` only if you have not changed yours.
 3. Run `refresh`, then `restart Quack-HandlingEditor`. The server console prints the version.
+
+When a newer release exists, an **Update** badge takes the place of the version at the top of the menu; click it to open the release page (see `UpdateCheck`).
 
 ## Configuration
 
