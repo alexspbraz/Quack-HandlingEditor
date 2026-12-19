@@ -43,8 +43,8 @@ main{flex:1;min-height:0;display:flex}
 .hd{display:flex;gap:8px;align-items:baseline}.hd b{font-weight:600;white-space:nowrap}
 .key{color:var(--mut);font:11px Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
 .tag{font-size:11px;color:var(--warn);white-space:nowrap}
-.desc{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row:hover .desc,.row:focus-within .desc{white-space:normal}
+.desc{color:var(--mut);font-size:12px}
+
 .ax{display:flex;gap:6px;align-items:center;margin-top:5px}.ax>span{width:10px;color:var(--mut)}
 input[type=range]{flex:1;min-width:40px;padding:0;border:0;background:none}
 .ax button{width:28px;height:28px;padding:0;font-size:16px;line-height:1}

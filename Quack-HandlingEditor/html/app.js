@@ -232,7 +232,7 @@ function buildRow(f) {
     ui.inputs.push({ a, range, num });
   }
   ui.orig = el('span'); ui.st = el('div', { className: 'st' });
-  row.append(el('div', { className: 'vals' }, t('was'), ui.orig, el('button', { textContent: t('Reset'), onclick: () => resetField(f) })), ui.st);
+  row.append(el('div', { className: 'vals' }, t('Was'), ui.orig, el('button', { textContent: t('Reset'), onclick: () => resetField(f) })), ui.st);
   refreshRow(f);
   return row;
 }

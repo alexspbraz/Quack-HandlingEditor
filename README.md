@@ -1,6 +1,6 @@
 # Quack-HandlingEditor: in-game handling.meta editor (FiveM, Lua + NUI)
 
-Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. No more editing the file, restarting and hoping your duck lands on its feet.
+Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. No more editing the file and restarting to try a value.
 
 <p>
   <img src="docs/tune.png" alt="Tune tab with sliders for each handling value" width="408" align="top">
@@ -76,7 +76,7 @@ When a newer release exists, an **Update** badge takes the place of the version 
 
 Everything is in `Quack-HandlingEditor/config.lua`. Settings missing from an older `config.lua` use their defaults.
 
-Each default is also the recommended value unless the "Change it?" column says otherwise. **Keep** means leave it alone unless you have a reason.
+Each default is also the recommended value. An empty "Change it?" cell means leave it alone.
 
 ### Opening and access
 
@@ -95,7 +95,7 @@ Each default is also the recommended value unless the "Change it?" column says o
 
 | Setting | Default | Change it? | What it does |
 |---|---|---|---|
-| `DriverOnly` | `true` | Keep | only the driver may edit |
+| `DriverOnly` | `true` | | only the driver may edit |
 | `BlockedClasses` | empty | Set if some vehicle classes must not be tuned | vehicle class numbers |
 | `BlockedModels` | empty | Set for particular cars, such as police | spawn names |
 | `RevertOnLeave` | `true` | Keep on a live server. `false` keeps changes after leaving, for testing | restores the original handling |
@@ -106,7 +106,7 @@ Each default is also the recommended value unless the "Change it?" column says o
 
 | Setting | Default | Change it? | What it does |
 |---|---|---|---|
-| `MaxProfiles` | `500` | Keep | most saved profiles |
+| `MaxProfiles` | `500` | | most saved profiles |
 | `ProfilesFile` | `'profiles.json'` | Keep. If you change it, rename the file too | saved profiles |
 | `ExportFolder` | `'exports'` | Keep. The folder must already exist | where `.meta` files are written |
 | `MaxExportFiles` | `100` | Keep. Delete old files instead of raising it | most different export files |
@@ -123,14 +123,12 @@ Each default is also the recommended value unless the "Change it?" column says o
 | `UiScale` | `1.0` | Optional. 0.9 to 1.2 suits most screens | menu size |
 | `UiSide` | `'right'` | Optional | `'right'` or `'left'` |
 | `UiAccent` | `'#ff7ac8'` | Optional | accent colour; each player can pick another in the menu |
-| `RememberMenu` | `true` | Keep | reopen on the same tab, category and filters |
+| `RememberMenu` | `true` | | reopen on the same tab, category and filters |
 | `UndoSteps` | `5` | Keep. `0` turns Undo off | overwrites, renames and deletes Undo can take back |
-| `UpdateCheck` | `{ enabled = true, repo = 'alexspbraz/Quack-HandlingEditor' }` | Keep | asks GitHub once a day for a newer release and shows a badge; sends nothing about your server |
+| `UpdateCheck` | `{ enabled = true, repo = 'alexspbraz/Quack-HandlingEditor' }` | | asks GitHub once a day for a newer release and shows a badge; sends nothing about your server |
 | `UiAccentText` | `'#2b0a1c'` | Change together with `UiAccent` so text stays readable | text colour on the accent |
 
 ## Using it
-
-No need to wing it, each tab does one job.
 
 - The title shows the car's brand and name. Under it are the spawn name (`model`) and the handling name, which you can change.
 - **Tune**: pick a category, search, or show only what you changed. Changes apply to your car instantly and are read back; a row says so if the game did not apply one. `export only` rows are stored for the XML. **Test drive** (the menu key) hands the controls back with your changes still on; press it again to edit.
@@ -142,8 +140,6 @@ No need to wing it, each tab does one job.
 - **XML**: paste or choose a `handling.meta` to import every `CHandlingData` item as a profile, or export the current settings or the ticked profiles. Copy the result, or save it to `exports/<name>.meta` on the server.
 
 ## Limitations
-
-Straight from the duck's bill, so read these:
 
 - The editor uses `Get/SetVehicleHandlingFloat|Int|Vector(vehicle, "CHandlingData", field)`. These natives affect that one vehicle, run on the client and are not saved, so the changes vanish when the car is respawned. Use Export to make them permanent.
 - Not every field name and range has been checked in game. If a field does not exist on your build, the menu shows `NOT applied by game`. Fields marked "may require re-entering" (gears, top speed, ride height, drive bias) may not take effect on a car that has already spawned.

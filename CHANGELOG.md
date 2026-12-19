@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (2026-12-19)
+
+### Fixes and small improvements
+
+- Setting descriptions wrap instead of being cut off.
+- **Model**, **Handling**, **Changed only** and **Was** start with a capital letter. If you have your own language file, rename those four keys.
+
 ## 1.1.0 (2026-12-19)
 
 ### New features
