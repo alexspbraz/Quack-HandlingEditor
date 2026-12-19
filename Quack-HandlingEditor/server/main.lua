@@ -5,18 +5,26 @@ local profiles = {} -- id -> profile
 local function load()
     local raw = LoadResourceFile(RES, FILE)
     local ok, data = pcall(json.decode, raw or '[]')
-    if ok and type(data) == 'table' then
-        for _, p in ipairs(data) do profiles[p.id] = p end
-    elseif raw and raw ~= '' then -- keep the broken file: the next save would write over it
+    local bad = not ok or type(data) ~= 'table'
+    for _, p in ipairs(not bad and data or {}) do
+        if type(p) == 'table' and type(p.id) == 'string' and type(p.name) == 'string' and type(p.values) == 'table' then
+            profiles[p.id] = p
+        else bad = true end
+    end
+    if bad and raw and raw ~= '' then -- keep the original: the next save writes over it
         SaveResourceFile(RES, FILE .. '.bak', raw, -1)
-        print(('^1[%s] %s could not be read. A copy is in %s.bak^7'):format(RES, FILE, FILE))
+        print(('^1[%s] %s has entries that could not be read. A copy is in %s.bak^7'):format(RES, FILE, FILE))
     end
 end
 local function persist()
     local list = {}
     for _, p in pairs(profiles) do list[#list + 1] = p end
     table.sort(list, function(a, b) return a.name:lower() < b.name:lower() end)
-    SaveResourceFile(RES, FILE, json.encode(list), -1)
+    if not SaveResourceFile(RES, FILE, json.encode(list), -1) then
+        print(('^1[%s] could not write %s: changes will be lost at restart^7'):format(RES, FILE))
+        return false
+    end
+    return true
 end
 load()
 print(('[Quack-HandlingEditor] version %s loaded'):format(GetResourceMetadata(RES, 'version', 0)))
@@ -127,14 +135,14 @@ local handlers = {
         if p.src and srcTotal(p.id) + #p.src > Config.MaxXmlStorageMB * 1000000 then return false, 'profile storage full: delete some profiles' end
         if existing then remember(existing) end
         profiles[p.id] = p
-        persist()
+        if not persist() then return false, 'write failed' end
         return true, p
     end,
     delete = function(src, d)
         if type(d) ~= 'table' or type(d.id) ~= 'string' or not profiles[d.id] then return false, 'unknown profile' end
         remember(profiles[d.id])
         profiles[d.id] = nil
-        persist()
+        if not persist() then return false, 'write failed' end
         return true
     end,
     undo = function()
@@ -144,7 +152,7 @@ local handlers = {
         if p.src and srcTotal(p.id) + #p.src > Config.MaxXmlStorageMB * 1000000 then return false, 'profile storage full: delete some profiles' end
         history[#history] = nil
         profiles[p.id] = p
-        persist()
+        if not persist() then return false, 'write failed' end
         return true, p.name
     end,
     export = function(src, d) -- writes <Config.ExportFolder>/<name>.meta inside the resource folder
