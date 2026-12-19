@@ -79,9 +79,13 @@ local function vehicleInfo(v)
     end
     local model = name:lower()
     local label = GetLabelText(name)
+    label = label ~= 'NULL' and label or model
+    -- the brand, when the car has one (many add-on cars do not)
+    local make = GetMakeNameFromVehicleModel(hash)
+    local brand = make and make ~= '' and make ~= 'CARNOTFOUND' and GetLabelText(make) or 'NULL'
     return {
         model = model,
-        display = label ~= 'NULL' and label or model,
+        display = brand ~= 'NULL' and (brand .. ' ' .. label) or label,
         handlingName = (Config.HandlingNames[model] or model):upper(),
     }
 end
