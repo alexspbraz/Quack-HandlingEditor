@@ -11,8 +11,6 @@ Tune a car while you sit in it: change a handling value, feel the difference, sa
   <img src="docs/xml.png" alt="XML tab for importing and exporting handling.meta" width="408" align="top">
 </p>
 
-*Interface previews with sample data. Tune your ride until it really flies.*
-
 It has had little testing in game, so try it on a test server first. Changes are in the [changelog](CHANGELOG.md).
 
 ## Features
