@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'Quack-HandlingEditor'
 description 'In-game handling.meta editor (NUI)'
-version '1.0.3'
+version '1.0.4'
 
 shared_scripts { 'config.lua', 'shared/framework.lua', 'shared/registry.lua' }
 client_script 'client/main.lua'

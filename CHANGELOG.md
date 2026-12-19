@@ -14,6 +14,7 @@
 ### Bug fixes
 
 - A `profiles.json` that could not be read was written over by the next save. A copy is now kept in `profiles.json.bak` first.
+- A profile with one value said "1 settings".
 - One damaged entry in `profiles.json` stopped the server script. It is now skipped, with the same backup.
 - A save that could not be written to disk still said it worked. It now reports the failure.
 

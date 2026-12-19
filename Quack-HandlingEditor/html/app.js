@@ -56,7 +56,7 @@ const el = (tag, props, ...kids) => { const e = Object.assign(document.createEle
 // accent colour: the player's own pick, else the server's (config.lua)
 const hex = c => /^#[0-9a-f]{6}$/i.test(c || '');
 const ACCENT = 'quackhandling.accent', SWATCHES = ['#ff7ac8', '#ff6b6b', '#ff9f43', '#f5c542', '#5fd17a', '#3fd0c9', '#5aa9ff', '#a98bff'];
-const readable = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return r * 299 + g * 587 + b * 114 > 140000 ? '#14080f' : '#ffffff'; };
+const readable = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#14080f' : '#ffffff'; };
 let server = {};
 const picked = () => { try { const c = localStorage.getItem(ACCENT); return hex(c) ? c : null; } catch { return null; } };
 function paint() {
@@ -65,7 +65,7 @@ function paint() {
   root.setProperty('--acc', accent); root.setProperty('--pink', accent); root.setProperty('--tint', accent + '14');
   const ink = own ? readable(own) : server.accentText;
   if (hex(ink)) root.setProperty('--ink', ink);
-  document.querySelectorAll('#swatches button').forEach(b => b.classList.toggle('on', b.dataset.c === accent.toLowerCase()));
+  document.querySelectorAll('#swatches button').forEach(b => { const on = b.dataset.c === accent.toLowerCase(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
 function pick(c) {
   try { c ? localStorage.setItem(ACCENT, c.toLowerCase()) : localStorage.removeItem(ACCENT); } catch {}
@@ -121,7 +121,7 @@ window.addEventListener('message', ({ data: d }) => {
   S.reg = d.registry; S.reg.byKey = Object.fromEntries(S.reg.fields.map(f => [f.k, f]));
   S.orig = d.original; S.cur = clone(d.current); S.veh = d.vehicle; S.perms = d.perms; S.status = {}; S.src = S.srcId = null; S.sel.clear();
   $('#vname').textContent = S.veh.display; $('#vmodel').textContent = S.veh.model; $('#hname').value = S.veh.handlingName;
-  $('#perm').textContent = t(S.perms.manage ? 'EDIT + SAVE' : 'LIVE EDIT ONLY (no save permission)');
+  $('#perm').textContent = t(S.perms.manage ? 'Edit and save' : 'Live edit only (no save permission)');
   for (const id of ['p-new', 'p-undo', 'x-import', 'x-save']) $('#' + id).disabled = !S.perms.manage;
   applyLook(d.ui || {});
   S.key = d.key || 'F7'; $('#drive').textContent = t('Test drive (%s)', S.key);
@@ -273,7 +273,7 @@ function renderProfiles() {
     box.append(el('div', { className: 'prof' },
       el('div', { className: 'line' },
         el('input', { type: 'checkbox', checked: S.sel.has(p.id), onchange: e => e.target.checked ? S.sel.add(p.id) : S.sel.delete(p.id), title: t('include in export'), ariaLabel: t('Include %s in export', p.name) }),
-        el('div', { className: 'name' }, p.name, el('small', {}, `${p.model === 'generic' ? t('any car') : p.model}, ${t('%s settings', Object.keys(p.values).length)}`)),
+        el('div', { className: 'name' }, p.name, el('small', {}, `${p.model === 'generic' ? t('any car') : p.model}, ${Object.keys(p.values).length === 1 ? t('1 setting') : t('%s settings', Object.keys(p.values).length)}`)),
         el('button', { textContent: t('Load'), className: 'primary', onclick: () => loadProfile(p) })),
       el('details', {}, el('summary', {}, t('More')), el('div', { className: 'bar' },
         el('button', { textContent: t('Overwrite'), disabled: mgr, title: t('Overwrite with current settings'), onclick: () => updateProfile(p) }),

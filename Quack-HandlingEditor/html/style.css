@@ -78,7 +78,7 @@ h1{margin:0;font-size:16px;font-weight:600;white-space:nowrap}
 #updateBadge{padding:1px 8px;background:var(--acc);border-color:var(--acc);color:var(--ink);font-size:12px;font-weight:600}
 #colour{padding:7px}#colour i{display:block;width:14px;height:14px;border-radius:50%;background:var(--acc)}
 #colours{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
-#swatches{display:flex;gap:5px}#swatches button{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid transparent}
+#swatches{display:flex;gap:5px}#swatches button{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid transparent}
 #swatches button.on{border-color:var(--tx)}
 #hex{width:90px;padding:2px 6px}
 #toast{position:absolute;bottom:14px;left:12px;right:12px;background:var(--raise);border:1px solid var(--acc);padding:8px 12px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
