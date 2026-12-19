@@ -134,6 +134,7 @@ Each default is also the recommended value unless the "Change it?" column says o
 
 No need to wing it, each tab does one job.
 
+- The title shows the car's brand and name. Under it are the spawn name (`model`) and the handling name, which you can change.
 - **Tune**: pick a category, search, or show only what you changed. Changes apply to your car instantly and are read back; a row says so if the game did not apply one. `export only` rows are stored for the XML. **Test drive** (the menu key) hands the controls back with your changes still on; press it again to edit.
 - The original values are the ones read from the car the first time you opened the editor on it. **Restore original** and each row's **Reset** put them back. With `RevertOnLeave`, closing the editor or leaving the car restores it.
 - **Profiles**: save as new or load. Under **More** you can overwrite, rename (type the new name in the box), duplicate or delete (click twice). Profiles are stored in `profiles.json` with the model and handling name. The file ships with two examples for the Sultan and seven presets for any car.
