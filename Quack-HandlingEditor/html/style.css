@@ -77,10 +77,16 @@ h1{margin:0;font-size:16px;font-weight:600;white-space:nowrap}
 #ver{color:var(--mut);font-size:12px}
 #updateBadge{padding:1px 8px;background:var(--acc);border-color:var(--acc);color:var(--ink);font-size:12px;font-weight:600}
 #colour{padding:7px}#colour i{display:block;width:14px;height:14px;border-radius:50%;background:var(--acc)}
-#colours{position:absolute;top:50px;right:12px;z-index:5;display:grid;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #000a}
+#colours{position:absolute;z-index:5;display:grid;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #000a}
 #swatches{display:grid;grid-template-columns:repeat(4,28px);gap:10px;justify-content:center}#swatches button{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid transparent}
 #swatches button.on{border-color:var(--tx)}
 #colours[hidden]{display:none}
 #hex{width:100%;padding:2px 6px}
 #toast{position:absolute;bottom:14px;left:12px;right:12px;background:var(--raise);border:1px solid var(--acc);padding:8px 12px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}#toast.err{border-color:var(--bad)}
+/* the picker grows out of its button; --tip is where the button sits, set in app.js */
+#colours { transform-origin: var(--tip) -8px; animation: colours-pop .16s ease-out; }
+#colours::before { content: ""; position: absolute; top: -7px; left: calc(var(--tip) - 7px); width: 12px; height: 12px; background: var(--panel); border: solid var(--line); border-width: 1px 0 0 1px; transform: rotate(45deg); }
+#colour[aria-expanded=true] { box-shadow: 0 0 0 2px var(--pink); }
+@keyframes colours-pop { from { opacity: 0; transform: scale(.2); } }
+@media (prefers-reduced-motion: reduce) { #colours { animation: none; } }
