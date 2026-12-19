@@ -1,7 +1,5 @@
 # Quack-HandlingEditor: in-game handling.meta editor (FiveM, Lua + NUI)
 
-<a href="https://ko-fi.com/alexquack"><img src="https://img.shields.io/badge/Ko--fi-support%20me-ff7ac8?style=for-the-badge&logo=kofi&logoColor=white" alt="Support me on Ko-fi"></a>
-
 Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. No more editing the file, restarting and hoping your duck lands on its feet.
 
 <p>
@@ -155,20 +153,6 @@ Straight from the duck's bill, so read these:
 - No native exposes the handling name, so it defaults to the model name. Override it in `HandlingNames` in `config.lua`, or edit it in the menu header.
 - Flags (`strModelFlags` etc.) and `SubHandlingData` (cars, bikes, flying and so on) cannot be edited. Import and export keep them as they are, along with comments inside items. Wrapper elements outside `<HandlingData>` are rebuilt as the standard `CHandlingDataMgr/HandlingData`.
 - The server limits how fast one player can send requests (`RateLimit`), and caps what can pile up: `MaxProfiles` profiles, `MaxXmlStorageMB` of preserved XML in them and `MaxExportFiles` export files of up to 2 MB.
-
-## Support
-
-<div align="center">
-
-### 🦆 Did this save you time? Toss the duck a crumb
-
-A tip helps me keep gobbling bugs and hatching features.
-
-<a href="https://ko-fi.com/alexquack"><img src="https://img.shields.io/badge/Ko--fi-support%20me-ff7ac8?style=for-the-badge&logo=kofi&logoColor=white" alt="Support me on Ko-fi"></a>
-
-**This script is free and I don't sell it.** A tip is a voluntary gift, not payment for the script. It gets you nothing in return: no download, extra features, early access or priority support.
-
-</div>
 
 ## License
 
