@@ -54,7 +54,7 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 .row.changed .vals{display:flex}.vals button{margin-left:auto;padding:1px 9px;font-size:12px}
 .st{font-size:12px;color:var(--bad);margin-top:3px}.st:empty{display:none}
 
-#pname{flex:1;min-width:150px}
+#pname{flex:1 0 100%}
 .prof{padding:8px 4px;border-bottom:1px solid var(--line)}
 .line{display:flex;gap:8px;align-items:center}.line .name{flex:1;min-width:0;overflow-wrap:anywhere}.name small{display:block;color:var(--mut);font-size:11px}
 .prof details{margin-top:2px;font-size:12px;color:var(--mut)}.prof summary{cursor:pointer;width:max-content}
