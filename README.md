@@ -3,12 +3,12 @@
 Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. No more editing the file, restarting and hoping your duck lands on its feet.
 
 <p>
-  <img src="docs/tune.png" alt="Tune tab with sliders for each handling value" width="408">
-  <img src="docs/profiles.png" alt="Profiles tab with saved setups and presets" width="408">
+  <img src="docs/tune.png" alt="Tune tab with sliders for each handling value" width="408" align="top">
+  <img src="docs/profiles.png" alt="Profiles tab with saved setups and presets" width="408" align="top">
 </p>
 <p>
-  <img src="docs/compare.png" alt="Compare tab showing two profiles side by side with their differences" width="408">
-  <img src="docs/xml.png" alt="XML tab for importing and exporting handling.meta" width="408">
+  <img src="docs/compare.png" alt="Compare tab showing two profiles side by side with their differences" width="408" align="top">
+  <img src="docs/xml.png" alt="XML tab for importing and exporting handling.meta" width="408" align="top">
 </p>
 
 *Interface previews with sample data. Tune your ride until it really flies.*
