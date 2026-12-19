@@ -1,5 +1,7 @@
 # Quack-HandlingEditor: in-game handling.meta editor (FiveM, Lua + NUI)
 
+<a href="https://ko-fi.com/alexquack"><img src="https://img.shields.io/badge/Ko--fi-support%20me-ff7ac8?style=for-the-badge&logo=kofi&logoColor=white" alt="Support me on Ko-fi"></a>
+
 Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. No more editing the file, restarting and hoping your duck lands on its feet.
 
 <p>
