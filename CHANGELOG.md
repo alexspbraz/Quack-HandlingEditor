@@ -7,7 +7,7 @@
 - The menu shows **Quack Handling** and the installed version at the top.
 - The car's title shows its brand as well as its name, such as **Karin Sultan**.
 - **Update check.** At start and then once a day the server (never a player's client) asks GitHub for the latest release. When a newer one exists, the console prints a line and an **Update** badge replaces the version. Nothing about your server or players is sent. `UpdateCheck = { enabled = false }` turns it off.
-- **Accent colour**: each player picks their own from the button in the header (swatches or `#rrggbb`). **Reset** goes back to `UiAccent`.
+- **Accent colour**: each player picks their own from the button in the header (eight colours, a rainbow slider or `#rrggbb`). The menu shows a colour while you point at it or drag. **Reset** goes back to `UiAccent`.
 - **Languages**: `Locale = 'pt-pt'` for European Portuguese; `locales/en.lua` lists every text.
 - **Undo** on the Profiles tab takes back the last overwrite, rename or delete (up to `UndoSteps`, default 5, until the resource restarts).
 - The menu reopens on the same tab, category and filters (`RememberMenu`).
