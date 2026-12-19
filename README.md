@@ -137,7 +137,7 @@ No need to wing it, each tab does one job.
 - The original values are the ones read from the car the first time you opened the editor on it. **Restore original** and each row's **Reset** put them back. With `RevertOnLeave`, closing the editor or leaving the car restores it.
 - **Profiles**: save as new or load. Under **More** you can overwrite, rename (type the new name in the box), duplicate or delete (click twice). Profiles are stored in `profiles.json` with the model and handling name. The file ships with two examples for the Sultan and seven presets for any car.
 - **Compare**: put the original, the current values or any profile side by side with another.
-- **Colour**: the round button in the header sets your own accent colour.
+- **Colour**: the round button at the top opens the colour picker: eight colours, a rainbow slider or your own `#rrggbb`. The menu shows a colour while you point at it or drag, and **Reset** goes back to the server's colour.
 - **Undo** (Profiles tab) takes back the last overwrite, rename or delete.
 - **XML**: paste or choose a `handling.meta` to import every `CHandlingData` item as a profile, or export the current settings or the ticked profiles. Copy the result, or save it to `exports/<name>.meta` on the server.
 
