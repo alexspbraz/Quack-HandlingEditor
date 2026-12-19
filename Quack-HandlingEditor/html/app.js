@@ -77,7 +77,10 @@ for (const c of SWATCHES) {
   b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', c);
   $('#swatches').append(b);
 }
-$('#colour').onclick = () => { const show = $('#colours').hidden; $('#colours').hidden = !show; $('#colour').setAttribute('aria-expanded', show); };
+const showColours = show => { $('#colours').hidden = !show; $('#colour').setAttribute('aria-expanded', show); };
+$('#colour').onclick = () => showColours($('#colours').hidden);
+// a click anywhere else closes the popup
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#colours, #colour')) showColours(false); });
 $('#hex').oninput = e => { if (hex(e.target.value)) pick(e.target.value); };
 $('#colourReset').onclick = () => pick(null);
 
@@ -133,7 +136,7 @@ window.addEventListener('message', ({ data: d }) => {
 // game key bindings don't fire while the menu has focus, so the drive key is handled here too
 const drive = () => { $('#app').classList.add('driving'); document.activeElement.blur(); post('drive'); };
 $('#drive').onclick = drive;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') post('close'); else if (e.key === S.key && S.key.length > 1) drive(); }); // a letter key would fire while typing
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#colours').hidden) post('close'); else showColours(false); } else if (e.key === S.key && S.key.length > 1) drive(); }); // a letter key would fire while typing
 $('#close').onclick = () => post('close');
 $('#restore').onclick = async () => { const r = await post('restore'); S.cur = clone(r.current); S.status = {}; renderRows(); renderCats(); toast(t('Restored original handling')); };
 $('#hname').oninput = e => e.target.value = e.target.value.replace(/[^\w]/g, '').toUpperCase();
