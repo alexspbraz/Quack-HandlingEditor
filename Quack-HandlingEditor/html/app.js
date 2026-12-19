@@ -144,7 +144,7 @@ function showUpdate(u) {
   b.onclick = () => window.invokeNative ? window.invokeNative('openUrl', u.url) : window.open(u.url, '_blank');
 }
 window.addEventListener('message', ({ data: d }) => {
-  if (d.type === 'close') return $('#app').hidden = true;
+  if (d.type === 'close') { showColours(false); return $('#app').hidden = true; }
   if (d.type === 'focus') return $('#app').classList.remove('driving');
   if (d.type === 'update') return showUpdate(d.update);
   if (d.type !== 'open') return;
