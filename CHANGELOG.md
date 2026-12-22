@@ -7,6 +7,7 @@
 - A car with a value of its own outside the limits can be saved again, and **Reset** works on it. A saved profile leaves such values out and names them; exporting the current settings keeps them.
 - The last good `profiles.json` is kept as `profiles.json.prev` and used if the file is damaged.
 - The download no longer contains `profiles.json`, so copying it over an install keeps your profiles. The examples and presets now ship in `profiles.default.json`, used only while there is no `profiles.json`.
+- The duck in the menu is the new Quack duck, the same one in every Quack tool. It keeps its own colours when you pick an accent colour.
 
 ## 1.1.1 (2026-12-19)
 

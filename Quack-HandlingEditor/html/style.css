@@ -8,7 +8,7 @@ html,body{margin:0;height:100%;background:transparent;color:var(--tx);font:14px/
 button{background:var(--raise);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;white-space:nowrap}
 button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.4;cursor:not-allowed}
 button.primary{background:var(--acc);border-color:var(--acc);color:var(--ink);font-weight:600}
-.duck{width:26px;height:26px;flex:none}.duck .body{fill:var(--pink)}.duck .beak{fill:var(--pink);filter:brightness(1.4)}.duck .eye{fill:var(--ink)}
+.duck{width:26px;height:26px;flex:none}
 input,select,textarea{background:#0a0c0f;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;min-width:0;caret-color:var(--acc)}
 input[type=checkbox],input[type=range]{accent-color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
