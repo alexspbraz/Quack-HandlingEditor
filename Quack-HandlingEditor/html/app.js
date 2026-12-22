@@ -274,14 +274,18 @@ function resetField(f) {
 
 /* ---------- Profiles ---------- */
 async function refreshProfiles() { const r = await patient('list'); if (r.ok) S.profiles = Array.isArray(r.res) ? r.res : []; } // an empty Lua table can arrive as {}
-// a car's own value can lie outside the limits: untouched, it is left out so the rest can still be saved
 const inRange = (f, v) => (f.t === 'vec3' ? [v.x, v.y, v.z] : [v]).every(n => n >= f.min && n <= f.max);
-const savable = () => Object.fromEntries(Object.entries(S.cur).filter(([k, v]) => !field(k) || changed(k) || inRange(field(k), v)));
-const working = () => ({ handlingName: $('#hname').value || S.veh.handlingName, model: S.veh.model, values: clone(savable()), src: S.src || undefined });
+const working = () => ({ handlingName: $('#hname').value || S.veh.handlingName, model: S.veh.model, values: clone(S.cur), src: S.src || undefined });
 
 async function saveProfile(extra) {
-  const r = await rpc('save', { ...working(), ...extra });
-  if (r.ok) { await refreshProfiles(); renderProfiles(); toast(t('Saved')); }
+  const data = { ...working(), ...extra };
+  // a car's own value can lie outside the limits: the server refuses it, so it is left out (export keeps it)
+  const out = Object.keys(data.values).filter(k => field(k) && !inRange(field(k), data.values[k]));
+  for (const k of out) delete data.values[k];
+  const r = await rpc('save', data);
+  if (!r.ok) return;
+  await refreshProfiles(); renderProfiles();
+  toast(out.length ? t('Saved without values outside the limits: %s', out.map(k => t(NAMES[k] || k)).join(', ')) : t('Saved'));
 }
 $('#p-new').onclick = () => { const name = $('#pname').value.trim(); if (!name) return toast(t('Enter a profile name'), true); saveProfile({ name }); };
 $('#p-filter').onchange = () => { saveLook(); renderProfiles(); };

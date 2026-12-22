@@ -56,6 +56,7 @@ return {
     ['Takes back the last overwrite, rename or delete'] = 'Anula a última substituição, mudança de nome ou eliminação',
     ['Undone: %s'] = 'Anulado: %s',
     ['Saved'] = 'Guardado',
+    ['Saved without values outside the limits: %s'] = 'Guardado sem os valores fora dos limites: %s',
     ['Enter a profile name'] = 'Escreve um nome para o perfil',
     ['No profiles to show.'] = 'Não há perfis para mostrar.',
     ['Delete'] = 'Eliminar',

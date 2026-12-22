@@ -9,7 +9,8 @@ end
 
 local function load()
     local raw = LoadResourceFile(RES, FILE)
-    local data = decode(raw or '[]')
+    -- the shipped presets, only while there is no profiles file: a file that exists is never replaced
+    local data = decode(raw or LoadResourceFile(RES, 'profiles.default.json') or '[]')
     local bad = not data
     if bad then -- a write that was cut off: fall back to the copy made before it
         data = decode(LoadResourceFile(RES, FILE .. '.prev') or '[]')

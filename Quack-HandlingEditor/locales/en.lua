@@ -58,6 +58,7 @@ return {
     ['Takes back the last overwrite, rename or delete'] = 'Takes back the last overwrite, rename or delete',
     ['Undone: %s'] = 'Undone: %s',
     ['Saved'] = 'Saved',
+    ['Saved without values outside the limits: %s'] = 'Saved without values outside the limits: %s',
     ['Enter a profile name'] = 'Enter a profile name',
     ['No profiles to show.'] = 'No profiles to show.',
     ['Delete'] = 'Delete',
