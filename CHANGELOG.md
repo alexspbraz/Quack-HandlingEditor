@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2 (unreleased)
+
+### Fixes and small improvements
+
+- A car with a value of its own outside the limits can be saved again, and **Reset** works on it.
+- The last good `profiles.json` is kept as `profiles.json.prev` and used if the file is damaged.
+- The download no longer contains `profiles.json`, so copying it over an install keeps your profiles.
+
 ## 1.1.1 (2026-12-19)
 
 ### Fixes and small improvements

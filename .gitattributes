@@ -1,3 +1,4 @@
 # downloads (release zips and "Source code") hold only the resource folder
 /* export-ignore
 /Quack-HandlingEditor -export-ignore
+/Quack-HandlingEditor/profiles.json export-ignore

@@ -186,6 +186,8 @@ RegisterNUICallback('apply', function(d, cb)
         for k, v in pairs(d.values) do
             local f = Registry.byKey[k]
             local nv = f and Registry.validate(f, v)
+            local stock = f and originals[veh] and originals[veh][k]
+            if nv == nil and stock ~= nil and type(v) == type(stock) and same(f, stock, v) then nv = stock end -- Reset to the car's own value
             if nv == nil then print(('[Quack-HandlingEditor] rejected %s: %s outside allowed range'):format(tostring(k), json.encode(v))) end
             res[k] = nv ~= nil and apply(f, nv) or 'failed'
         end

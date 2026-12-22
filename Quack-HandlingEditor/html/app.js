@@ -274,7 +274,10 @@ function resetField(f) {
 
 /* ---------- Profiles ---------- */
 async function refreshProfiles() { const r = await patient('list'); if (r.ok) S.profiles = Array.isArray(r.res) ? r.res : []; } // an empty Lua table can arrive as {}
-const working = () => ({ handlingName: $('#hname').value || S.veh.handlingName, model: S.veh.model, values: clone(S.cur), src: S.src || undefined });
+// a car's own value can lie outside the limits: untouched, it is left out so the rest can still be saved
+const inRange = (f, v) => (f.t === 'vec3' ? [v.x, v.y, v.z] : [v]).every(n => n >= f.min && n <= f.max);
+const savable = () => Object.fromEntries(Object.entries(S.cur).filter(([k, v]) => !field(k) || changed(k) || inRange(field(k), v)));
+const working = () => ({ handlingName: $('#hname').value || S.veh.handlingName, model: S.veh.model, values: clone(savable()), src: S.src || undefined });
 
 async function saveProfile(extra) {
   const r = await rpc('save', { ...working(), ...extra });

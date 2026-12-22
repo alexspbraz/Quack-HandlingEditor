@@ -2,11 +2,20 @@ local RES = GetCurrentResourceName()
 local FILE = Config.ProfilesFile
 local profiles = {} -- id -> profile
 
+local function decode(raw)
+    local ok, data = pcall(json.decode, raw)
+    return ok and type(data) == 'table' and data or nil
+end
+
 local function load()
     local raw = LoadResourceFile(RES, FILE)
-    local ok, data = pcall(json.decode, raw or '[]')
-    local bad = not ok or type(data) ~= 'table'
-    for _, p in ipairs(not bad and data or {}) do
+    local data = decode(raw or '[]')
+    local bad = not data
+    if bad then -- a write that was cut off: fall back to the copy made before it
+        data = decode(LoadResourceFile(RES, FILE .. '.prev') or '[]')
+        if data and #data > 0 then print(('^3[%s] %s is damaged: loaded %s.prev^7'):format(RES, FILE, FILE)) end
+    end
+    for _, p in ipairs(data or {}) do
         if type(p) == 'table' and type(p.id) == 'string' and type(p.name) == 'string' and type(p.values) == 'table' then
             profiles[p.id] = p
         else bad = true end
@@ -20,6 +29,8 @@ local function persist()
     local list = {}
     for _, p in pairs(profiles) do list[#list + 1] = p end
     table.sort(list, function(a, b) return a.name:lower() < b.name:lower() end)
+    local before = LoadResourceFile(RES, FILE)
+    if before and decode(before) then SaveResourceFile(RES, FILE .. '.prev', before, -1) end -- never a damaged one
     if not SaveResourceFile(RES, FILE, json.encode(list), -1) then
         print(('^1[%s] could not write %s: changes will be lost at restart^7'):format(RES, FILE))
         return false
