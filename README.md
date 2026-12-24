@@ -8,7 +8,7 @@
 
 [<img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Support me on Ko-fi">](https://ko-fi.com/alexquack)
 
-**In-game handling.meta editor (FiveM, Lua + NUI)**
+**In-game handling editor for FiveM**
 
 </div>
 
