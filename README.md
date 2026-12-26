@@ -12,7 +12,7 @@
 
 </div>
 
-Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. No more editing the file and restarting to try a value.
+Tune a car while you sit in it: change a handling value, feel the difference, save the setup and export it as `handling.meta`. You don't have to edit the file and restart to try a value.
 
 <p>
   <img src="docs/tune.png" alt="Tune tab with sliders for each handling value" width="408" align="top">
@@ -23,7 +23,7 @@ Tune a car while you sit in it: change a handling value, feel the difference, sa
   <img src="docs/xml.png" alt="XML tab for importing and exporting handling.meta" width="408" align="top">
 </p>
 
-It has had little testing in game, so try it on a test server first. Changes are in the [changelog](CHANGELOG.md).
+The editor has had little testing in game, so try it on a test server first. Changes are in the [changelog](CHANGELOG.md).
 
 ## What it does
 
@@ -55,7 +55,7 @@ ensure Quack-HandlingEditor
 
 ## Read more
 
-**[READMORE.md](READMORE.md)** covers permissions, update, configuration, using it, limitations, development.
+**[READMORE.md](READMORE.md)** covers permissions, updating, configuration, using the editor, its limitations and development.
 
 ## Licence
 

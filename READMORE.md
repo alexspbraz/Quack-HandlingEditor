@@ -121,4 +121,4 @@ Each default is also the recommended value. An empty "Change it?" cell means lea
 
 ## Development
 
-There is no build step: the `Quack-HandlingEditor` folder runs as it is, so releasing is zipping that folder. To test a change, copy the folder to a test server, run `refresh` and `restart Quack-HandlingEditor`, and try it in a car. `/handlingdump` prints the car's current values to F8.
+There is no build step: the `Quack-HandlingEditor` folder runs as it is, so to make a release, zip that folder. To test a change, copy the folder to a test server, run `refresh` and `restart Quack-HandlingEditor`, and try it in a car. `/handlingdump` prints the car's current values to F8.
