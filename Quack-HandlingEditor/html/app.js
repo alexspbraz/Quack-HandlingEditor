@@ -141,7 +141,7 @@ function showUpdate(u) {
   if (!u) return;
   b.textContent = t('Update');
   b.title = t('Version %s is available (you have %s): %s', u.version, u.current, u.url);
-  b.onclick = () => window.invokeNative ? window.invokeNative('openUrl', u.url) : window.open(u.url, '_blank');
+  b.onclick = () => /^https:\/\/github\.com\//.test(u.url) && (window.invokeNative ? window.invokeNative('openUrl', u.url) : window.open(u.url, '_blank'));
 }
 window.addEventListener('message', ({ data: d }) => {
   if (d.type === 'close') { showColours(false); return $('#app').hidden = true; }

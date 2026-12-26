@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 (unreleased)
+
+### Fixes and small improvements
+
+- Hardened the menu: the Update button only opens GitHub links.
+
 ## 1.1.2 (2026-12-24)
 
 ### Fixes and small improvements
